@@ -40,6 +40,22 @@ RSpec.describe Superform::Rails::Components::Select, type: :view do
     end
   end
 
+  describe 'with options args' do
+    let(:options) { [[1, 'Admin', {data: {arg: "some-admin-value"}}], [2, 'Editor', {disabled: true}], [3, 'Viewer']] }
+
+    subject { render(component) }
+
+    it 'passes the arguments to the appropriate options' do
+      expect(subject).to eq(
+        '<select id="role_ids" name="role_ids">' \
+        '<option value="1" data-arg="some-admin-value">Admin</option>' \
+        '<option value="2" disabled>Editor</option>' \
+        '<option value="3">Viewer</option>' \
+        '</select>'
+      )
+    end
+  end
+
   describe 'with multiple: true' do
     let(:component) do
       described_class.new(

@@ -19,6 +19,8 @@ module Superform
                 hash.each { |id, value| options.call id, value }
               in id, value
                 options.call id, value
+              in id, value, args
+                options.call id, value, args
               in value
                 options.call value, value.to_s
             end
