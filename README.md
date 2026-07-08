@@ -366,8 +366,10 @@ class JobPostingForm < Components::Form
       end
     end
 
-    # Select options can be [value, label] pairs, single values, hashes, or nil
-    # for a blank option. Pass nil first to prepend a blank <option></option>.
+    # Select options can be [value, label] tuples, single values, hashes, or nil
+    # for a blank option. Pass nil first to prepend a blank <option></option>. Optionally,
+    # you can pass a third value inside the option tuple with an argument hash for your 
+    # options
     div do
       Field(:experience_level).label
       Field(:experience_level).select(
@@ -375,7 +377,7 @@ class JobPostingForm < Components::Form
         ["junior", "Junior"],
         ["mid", "Mid-level"],
         ["senior", "Senior"],
-        ["lead", "Lead"]
+        ["lead", "Lead", {"data-value": "something lead relevant"}]
       )
     end
 

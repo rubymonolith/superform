@@ -44,11 +44,12 @@ module Superform
         def options(*collection)
           # Handle both single values and arrays (for multiple selects)
           selected_values = Array(field.value)
-          map_options(collection).each do |key, value|
+          map_options(collection).each do |key, value, args = {}|
             if key.nil?
               blank_option
             else
-              option(selected: selected_values.include?(key), value: key) { value }
+              option_args = mix({selected: selected_values.include?(key), value: key}, args)
+              option(**option_args) { value }
             end
           end
         end
