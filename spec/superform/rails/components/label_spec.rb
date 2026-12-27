@@ -13,4 +13,11 @@ RSpec.describe Superform::Rails::Components::Label do
   it "renders label with titleized field name" do
     expect(subject).to eq('<label for="user_first_name" class="form-label">First name</label>')
   end
+
+  describe "content block" do
+    it "renders the block instead of the field name" do
+      expect(field.label { "Given name" }.call)
+        .to eq('<label for="user_first_name">Given name</label>')
+    end
+  end
 end

@@ -37,26 +37,32 @@ module Superform
         Components::Checkbox.new(field, index:, **attributes)
       end
 
-      def label(**attributes, &)
-        Components::Label.new(field, **attributes, &)
+      # The builder methods below return an unrendered component rather than
+      # rendering it, so they have to attach any content block themselves. Phlex 3
+      # ignores a block given to `new`, and `with_content` raises when given no
+      # block, hence the guard on each.
+      def label(**attributes, &block)
+        component = Components::Label.new(field, **attributes)
+        block ? component.with_content(&block) : component
       end
 
       def textarea(**attributes)
         Components::Textarea.new(field, **attributes)
       end
 
-      def select(*options, multiple: false, **attributes, &)
-        Components::Select.new(
+      def select(*options, multiple: false, **attributes, &block)
+        component = Components::Select.new(
           field,
           options:,
           multiple:,
-          **attributes,
-          &
+          **attributes
         )
+        block ? component.with_content(&block) : component
       end
 
       def datalist(*options, **attributes, &block)
-        Components::Datalist.new(field, options:, **attributes, &block)
+        component = Components::Datalist.new(field, options:, **attributes)
+        block ? component.with_content(&block) : component
       end
 
       def errors
@@ -153,12 +159,14 @@ module Superform
 
       def radios(*options, **attributes, &block)
         options = enum_options if options.empty?
-        Components::Radios.new(field, options:, **attributes, &block)
+        component = Components::Radios.new(field, options:, **attributes)
+        block ? component.with_content(&block) : component
       end
 
       def checkboxes(*options, **attributes, &block)
         options = enum_options if options.empty?
-        Components::Checkboxes.new(field, options:, **attributes, &block)
+        component = Components::Checkboxes.new(field, options:, **attributes)
+        block ? component.with_content(&block) : component
       end
 
       # Rails compatibility aliases

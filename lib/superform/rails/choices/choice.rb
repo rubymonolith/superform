@@ -21,8 +21,8 @@ module Superform
           label_text = @text
           block ||= proc { label_text }
           @component.render Components::Label.new(
-            @field, for: DOM.join(@field.dom.id, @index), **attrs, &block
-          )
+            @field, for: DOM.join(@field.dom.id, @index), **attrs
+          ).with_content(&block)
         end
 
         def build_input(**attrs)

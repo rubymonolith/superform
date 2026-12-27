@@ -223,4 +223,19 @@ RSpec.describe Superform::Rails::Components::Select, type: :view do
       expect(html).to match(/<option value="\d+">Bob<\/option>/)
     end
   end
+
+  describe 'with a content block' do
+    it 'renders the block in place of the default options' do
+      component = field.select do |select|
+        select.blank_option { 'Choose a role' }
+        select.options(*options)
+      end
+
+      html = render(component)
+
+      expect(html).to include('Choose a role')
+      expect(html).to include('<option value="1">Admin</option>')
+      expect(html).to include('<option value="3">Viewer</option>')
+    end
+  end
 end

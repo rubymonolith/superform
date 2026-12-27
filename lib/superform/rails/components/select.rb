@@ -7,10 +7,9 @@ module Superform
           options: [],
           collection: nil,
           multiple: false,
-          **attributes,
-          &
+          **attributes
         )
-          super(field, **attributes, &)
+          super(field, **attributes)
 
           # Handle deprecated collection parameter
           if collection && options.empty?
