@@ -1,3 +1,21 @@
+## [Unreleased]
+
+### Changed
+
+- **Phlex 3 support.** Requires `phlex-rails ~> 3.0`. Phlex 3 no longer accepts a
+  content block through `Component.new` — it is silently dropped — so the `Field`
+  builder methods that return an unrendered component (`label`, `select`,
+  `datalist`, `radios`, `checkboxes`, and `Choices::Choice#label`) now attach the
+  block with `with_content` instead of forwarding it to `new`. Without this, block
+  forms such as `field.select { |s| ... }` render their default content and the
+  block's markup disappears with no error.
+
+### Removed
+
+- Dead `&` parameter on `Components::Select#initialize`. It forwarded a block to
+  `Base#initialize`, which has never taken one; the content block has always been
+  captured by `new` itself.
+
 ## [0.7.0] - 2026-03-01
 
 ### Added
